@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="WealthCraft – Smart Investing & Financial Planning. Build wealth with strategy and confidence through disciplined budgeting, diversified portfolios, and future-ready retirement planning.">
+    <meta name="keywords"
+        content="Financial Planning, Investment Portfolio, Wealth Management, Retirement Planning, Budgeting, Tax Optimization, Smart Investing">
+    <meta name="author" content="WealthCraft">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="WealthCraft – Smart Investing & Financial Planning">
+    <meta property="og:description"
+        content="Build wealth with strategy and confidence. Explore our investment portfolio, financial planning services, and wealth management insights.">
+    <meta property="og:type" content="website">
+    <title>WealthCraft – Smart Investing & Financial Planning</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <i class="fas fa-chart-line"></i>
+                <span>Wealth<strong>Craft</strong></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                <li><a href="#services" class="nav-link">Financial Planning</a></li>
+                <li><a href="#blog" class="nav-link">Blog</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg-animation"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-shield-halved"></i>
+                    <span>Trusted by 10,000+ Investors</span>
+                </div>
+                <h1>Build Wealth with <span class="gradient-text">Strategy &amp; Confidence</span></h1>
+                <p class="hero-subtitle">Smart investing, disciplined budgeting, and future-ready retirement planning.
+                    Financial independence is built on discipline, diversification, and long-term vision.</p>
+                <div class="hero-cta">
+                    <a href="#portfolio" class="btn btn-primary"><i class="fas fa-briefcase"></i> View Portfolio</a>
+                    <a href="#calculator" class="btn btn-outline"><i class="fas fa-calculator"></i> Start Planning</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-value" data-target="500">0</span><span
+                            class="hero-stat-suffix">Cr+</span>
+                        <span class="hero-stat-label">Assets Managed</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-value" data-target="10000">0</span><span
+                            class="hero-stat-suffix">+</span>
+                        <span class="hero-stat-label">Active Clients</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-value" data-target="15">0</span><span class="hero-stat-suffix">+</span>
+                        <span class="hero-stat-label">Years Experience</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-chart-card glass-card">
+                    <div class="mini-chart-header">
+                        <span>Portfolio Growth</span>
+                        <span class="positive"><i class="fas fa-arrow-trend-up"></i> +18.4%</span>
+                    </div>
+                    <canvas id="heroMiniChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Portfolio Section -->
+    <section class="section portfolio-section" id="portfolio">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag"><i class="fas fa-chart-pie"></i> Investment Portfolio</span>
+                <h2>Your Diversified <span class="gradient-text">Portfolio</span></h2>
+                <p>A sample allocation strategy designed for balanced growth and risk management.</p>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-chart-wrapper glass-card fade-in">
+                    <h3><i class="fas fa-chart-pie"></i> Asset Allocation</h3>
+                    <div class="chart-container">
+                        <canvas id="allocationChart"></canvas>
+                    </div>
+                </div>
+                <div class="portfolio-table-wrapper glass-card fade-in">
+                    <h3><i class="fas fa-table"></i> Allocation Details</h3>
+                    <div class="table-responsive">
+                        <table class="portfolio-table">
+                            <thead>
+                                <tr>
+                                    <th>Asset</th>
+                                    <th>Allocation</th>
+                                    <th>Expected Return</th>
+                                    <th>Risk Level</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="asset-dot" style="background:#0B3C5D"></span> Equity</td>
+                                    <td>40%</td>
+                                    <td>14–18%</td>
+                                    <td><span class="risk-badge high">High</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="asset-dot" style="background:#1CA7A6"></span> Mutual Funds</td>
+                                    <td>25%</td>
+                                    <td>10–14%</td>
+                                    <td><span class="risk-badge medium">Medium</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="asset-dot" style="background:#00C897"></span> Bonds</td>
+                                    <td>15%</td>
+                                    <td>6–8%</td>
+                                    <td><span class="risk-badge low">Low</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="asset-dot" style="background:#FFD700"></span> Gold</td>
+                                    <td>10%</td>
+                                    <td>8–12%</td>
+                                    <td><span class="risk-badge low">Low</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="asset-dot" style="background:#A0AEC0"></span> Cash</td>
+                                    <td>10%</td>
+                                    <td>4–5%</td>
+                                    <td><span class="risk-badge very-low">Very Low</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="performance-section fade-in">
+                <div class="performance-header">
+                    <h3><i class="fas fa-chart-line"></i> Portfolio Performance (5-Year Growth)</h3>
+                    <div class="performance-info">
+                        <span class="cagr-display">CAGR: <strong id="cagrValue">12.4%</strong></span>
+                        <button class="btn btn-sm btn-primary" id="recalculateBtn">
+                            <i class="fas fa-rotate"></i> Recalculate Portfolio
+                        </button>
+                    </div>
+                </div>
+                <div class="performance-chart-wrapper glass-card">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Financial Planning Services Section -->
+    <section class="section services-section" id="services">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag"><i class="fas fa-compass"></i> Our Services</span>
+                <h2>Comprehensive <span class="gradient-text">Financial Planning</span></h2>
+                <p>Expert-guided planning to help you reach your financial milestones with confidence.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card glass-card fade-in" id="svc-wealth">
+                    <div class="service-icon"><i class="fas fa-gem"></i></div>
+                    <h3>Wealth Management</h3>
+                    <p>Personalized strategies to grow, preserve, and transfer your wealth across generations. Our
+                        experts analyze your complete financial picture.</p>
+                    <a href="#svc-wealth-detail" class="learn-more-link">Learn More <i
+                            class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card glass-card fade-in" id="svc-budget">
+                    <div class="service-icon"><i class="fas fa-wallet"></i></div>
+                    <h3>Budget Planning</h3>
+                    <p>Structured budgeting frameworks that align your spending with your long-term financial goals.
+                        Track, optimize, and grow your savings.</p>
+                    <a href="#svc-budget-detail" class="learn-more-link">Learn More <i
+                            class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card glass-card fade-in" id="svc-tax">
+                    <div class="service-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <h3>Tax Optimization</h3>
+                    <p>Legal, smart tax-saving strategies to maximize your net returns. We help you leverage deductions,
+                        exemptions, and investment timing.</p>
+                    <a href="#svc-tax-detail" class="learn-more-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card glass-card fade-in" id="svc-retire">
+                    <div class="service-icon"><i class="fas fa-umbrella-beach"></i></div>
+                    <h3>Retirement Planning</h3>
+                    <p>Build a future-ready retirement corpus. We model inflation, lifestyle costs, and healthcare
+                        expenses to ensure financial independence.</p>
+                    <a href="#svc-retire-detail" class="learn-more-link">Learn More <i
+                            class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card glass-card fade-in" id="svc-emergency">
+                    <div class="service-icon"><i class="fas fa-shield-halved"></i></div>
+                    <h3>Emergency Fund Strategy</h3>
+                    <p>Create a robust safety net for unexpected events. We help you determine the optimal emergency
+                        fund size and the best instruments to park it in.</p>
+                    <a href="#svc-emergency-detail" class="learn-more-link">Learn More <i
+                            class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Service Detail Panels -->
+            <div class="service-details fade-in">
+                <div class="service-detail glass-card" id="svc-wealth-detail">
+                    <h3><i class="fas fa-gem"></i> Wealth Management</h3>
+                    <p>Our wealth management advisory goes beyond simple investing. We perform comprehensive financial
+                        health checks, design diversified asset allocation models, and provide ongoing portfolio
+                        rebalancing. Whether you are a salaried professional or a business owner, our tailored approach
+                        ensures that your wealth compounds efficiently while managing risk exposure. Services include
+                        estate planning, succession strategy, and philanthropic giving frameworks.</p>
+                </div>
+                <div class="service-detail glass-card" id="svc-budget-detail">
+                    <h3><i class="fas fa-wallet"></i> Budget Planning</h3>
+                    <p>Effective budgeting is the foundation of financial freedom. We use the 50-30-20 and zero-based
+                        budgeting frameworks adapted to your lifestyle. Our planners help you identify spending leaks,
+                        automate savings, and track progress with periodic reviews. We provide tools and templates to
+                        keep you accountable month over month, ensuring you always live below your means while still
+                        enjoying life.</p>
+                </div>
+                <div class="service-detail glass-card" id="svc-tax-detail">
+                    <h3><i class="fas fa-file-invoice-dollar"></i> Tax Optimization</h3>
+                    <p>Our tax optimization service helps you legally minimize your tax burden while maximizing your
+                        post-tax wealth. We analyze your income structure, investments, and deductions under the latest
+                        tax regime. From ELSS and PPF to NPS and HRA, we ensure you make the most of every available
+                        exemption. We also assist with advance tax planning and capital gains optimization for your
+                        investment portfolio.</p>
+                </div>
+                <div class="service-detail glass-card" id="svc-retire-detail">
+                    <h3><i class="fas fa-umbrella-beach"></i> Retirement Planning</h3>
+                    <p>Retirement planning isn't just about saving – it's about projecting your future needs and
+                        systematically building a corpus to meet them. We model inflation at realistic rates, factor in
+                        healthcare costs, and account for lifestyle aspirations. Our planners recommend a mix of EPF,
+                        PPF, NPS, annuities, and equity SIPs to build a retirement kitty that lets you retire on your
+                        own terms, not out of compulsion.</p>
+                </div>
+                <div class="service-detail glass-card" id="svc-emergency-detail">
+                    <h3><i class="fas fa-shield-halved"></i> Emergency Fund Strategy</h3>
+                    <p>An emergency fund is your first line of financial defense. We recommend maintaining 6–12 months
+                        of essential expenses in liquid, low-risk instruments. Our strategy balances accessibility with
+                        modest returns – using a mix of savings accounts, liquid mutual funds, and short-term FDs. We
+                        also help integrate insurance coverage for health, life, and critical illness to complement your
+                        emergency reserves.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="section blog-section" id="blog">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag"><i class="fas fa-newspaper"></i> Insights & Blogs</span>
+                <h2>Financial <span class="gradient-text">Wisdom</span></h2>
+                <p>Expert articles on wealth management, budgeting, and retirement planning.</p>
+            </div>
+            <div class="blog-grid">
+                <article class="blog-card glass-card fade-in" id="blog-1">
+                    <div class="blog-img">
+                        <div class="blog-img-placeholder"><i class="fas fa-chart-bar"></i></div>
+                        <span class="blog-category">Wealth</span>
+                    </div>
+                    <div class="blog-body">
+                        <span class="blog-date"><i class="far fa-calendar"></i> Feb 15, 2026</span>
+                        <h3>Wealth Management Strategies for Young Investors</h3>
+                        <p>Discover how early investing, disciplined savings, and diversified portfolios can fast-track
+                            your journey to financial freedom.</p>
+                        <button class="btn btn-sm btn-outline blog-read-more" data-blog="1">Read More <i
+                                class="fas fa-arrow-right"></i></button>
+                    </div>
+                </article>
+                <article class="blog-card glass-card fade-in" id="blog-2">
+                    <div class="blog-img">
+                        <div class="blog-img-placeholder"><i class="fas fa-piggy-bank"></i></div>
+                        <span class="blog-category">Budgeting</span>
+                    </div>
+                    <div class="blog-body">
+                        <span class="blog-date"><i class="far fa-calendar"></i> Jan 28, 2026</span>
+                        <h3>Mastering Budgeting in Your 20s and 30s</h3>
+                        <p>Learn the frameworks, tools, and mindset shifts needed to master your cash flow during the
+                            most formative decades of your financial life.</p>
+                        <button class="btn btn-sm btn-outline blog-read-more" data-blog="2">Read More <i
+                                class="fas fa-arrow-right"></i></button>
+                    </div>
+                </article>
+                <article class="blog-card glass-card fade-in" id="blog-3">
+                    <div class="blog-img">
+                        <div class="blog-img-placeholder"><i class="fas fa-hourglass-half"></i></div>
+                        <span class="blog-category">Retirement</span>
+                    </div>
+                    <div class="blog-body">
+                        <span class="blog-date"><i class="far fa-calendar"></i> Jan 10, 2026</span>
+                        <h3>Retirement Planning: How Early is Early Enough?</h3>
+                        <p>The power of compounding rewards the early starter. Understand when, where, and how much to
+                            invest for a comfortable retirement.</p>
+                        <button class="btn btn-sm btn-outline blog-read-more" data-blog="3">Read More <i
+                                class="fas fa-arrow-right"></i></button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Modal -->
+    <div class="modal-overlay" id="blogModal">
+        <div class="modal glass-card">
+            <button class="modal-close" id="blogModalClose"><i class="fas fa-times"></i></button>
+            <div class="modal-body" id="blogModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Retirement Calculator Section -->
+    <section class="section calculator-section" id="calculator">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag"><i class="fas fa-calculator"></i> Retirement Calculator</span>
+                <h2>Plan Your <span class="gradient-text">Retirement</span></h2>
+                <p>Use our interactive calculator to estimate your retirement corpus based on your inputs.</p>
+            </div>
+            <div class="calculator-grid fade-in">
+                <div class="calculator-inputs glass-card">
+                    <h3><i class="fas fa-sliders"></i> Your Details</h3>
+                    <div class="form-group">
+                        <label for="currentAge">Current Age</label>
+                        <input type="number" id="currentAge" value="25" min="18" max="70">
+                    </div>
+                    <div class="form-group">
+                        <label for="retirementAge">Retirement Age</label>
+                        <input type="number" id="retirementAge" value="60" min="30" max="80">
+                    </div>
+                    <div class="form-group">
+                        <label for="monthlyInvestment">Monthly Investment (₹)</label>
+                        <input type="number" id="monthlyInvestment" value="10000" min="500" step="500">
+                    </div>
+                    <div class="form-group">
+                        <label for="expectedReturn">Expected Annual Return (%)</label>
+                        <input type="number" id="expectedReturn" value="12" min="1" max="30" step="0.5">
+                    </div>
+                    <button class="btn btn-primary btn-full" id="calculateBtn">
+                        <i class="fas fa-calculator"></i> Calculate Retirement Corpus
+                    </button>
+                </div>
+                <div class="calculator-results glass-card">
+                    <h3><i class="fas fa-chart-area"></i> Projection</h3>
+                    <div class="result-cards">
+                        <div class="result-card">
+                            <span class="result-label">Total Investment</span>
+                            <span class="result-value" id="totalInvestment">₹0</span>
+                        </div>
+                        <div class="result-card highlight">
+                            <span class="result-label">Future Value (Corpus)</span>
+                            <span class="result-value" id="futureValue">₹0</span>
+                        </div>
+                        <div class="result-card">
+                            <span class="result-label">Wealth Gained</span>
+                            <span class="result-value" id="wealthGained">₹0</span>
+                        </div>
+                    </div>
+                    <div class="calc-chart-container">
+                        <canvas id="retirementChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section faq-section" id="faq">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag"><i class="fas fa-circle-question"></i> FAQ</span>
+                <h2>Frequently Asked <span class="gradient-text">Questions</span></h2>
+                <p>Get quick answers to the most common questions about our services.</p>
+            </div>
+            <div class="faq-list fade-in">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What is the minimum amount needed to start investing with WealthCraft?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>You can begin your investment journey with as little as ₹500 per month through SIPs
+                            (Systematic Investment Plans). Our platform is designed to be accessible to everyone — from
+                            fresh graduates starting small to seasoned professionals looking to diversify large
+                            portfolios.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How does WealthCraft ensure my investment security?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>All investments are routed through SEBI-registered intermediaries. We use bank-grade
+                            encryption, two-factor authentication, and regular security audits. Your funds are held in
+                            your own demat account — we never hold client money directly.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Can I withdraw my investments at any time?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, most of our recommended investment instruments are liquid. Equity and mutual fund
+                            investments can be redeemed within 1–3 business days. Fixed-income instruments may have
+                            lock-in periods depending on the product. We always clearly disclose liquidity terms
+                            upfront.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What makes WealthCraft different from other platforms?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>WealthCraft combines technology-driven analytics with personalized human advisory. Unlike
+                            robo-only advisors, we offer one-on-one consultations, custom portfolio design, and holistic
+                            financial planning that covers taxation, insurance, and estate planning — all under one
+                            roof.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Do you provide services for NRIs?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely. We have a dedicated NRI advisory desk that assists with FEMA-compliant
+                            investments, NRO/NRE account management, tax treaty optimization, and repatriation planning.
+                            Our team is experienced in cross-border financial structuring.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="section newsletter-section">
+        <div class="container">
+            <div class="newsletter-card glass-card fade-in">
+                <div class="newsletter-content">
+                    <h2><i class="fas fa-envelope-open-text"></i> Stay Updated</h2>
+                    <p>Subscribe to our weekly newsletter for market insights, portfolio tips, and financial planning
+                        strategies.</p>
+                </div>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Enter your email address" id="newsletterEmail" required>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Subscribe</button>
+                </form>
+                <p class="newsletter-msg" id="newsletterMsg"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag"><i class="fas fa-envelope"></i> Get In Touch</span>
+                <h2>Contact <span class="gradient-text">Us</span></h2>
+                <p>Have questions? Reach out and our advisors will get back to you within 24 hours.</p>
+            </div>
+            <div class="contact-grid fade-in">
+                <div class="contact-info glass-card">
+                    <div class="contact-info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Visit Us</h4>
+                            <p>42 Finance Street, Nariman Point, Mumbai 400021</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Call Us</h4>
+                            <p>+91 22 4000 5000</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>advisory@wealthcraft.in</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Working Hours</h4>
+                            <p>Mon – Sat: 9:00 AM – 6:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form glass-card" id="contactForm">
+                    <div class="form-group">
+                        <label for="contactName">Full Name</label>
+                        <input type="text" id="contactName" placeholder="John Doe" required>
+                        <span class="form-error" id="nameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Email Address</label>
+                        <input type="email" id="contactEmail" placeholder="john@example.com" required>
+                        <span class="form-error" id="emailError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactMessage">Your Message</label>
+                        <textarea id="contactMessage" rows="5" placeholder="Tell us how we can help..."
+                            required></textarea>
+                        <span class="form-error" id="messageError"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                    <p class="form-success" id="contactSuccess"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Chatbot Widget -->
+    <div class="chatbot-widget" id="chatbotWidget">
+        <!-- Chat Toggle Button -->
+        <button class="chatbot-toggle" id="chatbotToggle" aria-label="Open AI Chat Assistant">
+            <i class="fas fa-robot chatbot-toggle-icon-open"></i>
+            <i class="fas fa-times chatbot-toggle-icon-close"></i>
+            <span class="chatbot-badge" id="chatbotBadge">1</span>
+            <span class="chatbot-pulse"></span>
+        </button>
+
+        <!-- Chat Panel -->
+        <div class="chatbot-panel" id="chatbotPanel">
+            <div class="chatbot-panel-header">
+                <div class="chatbot-panel-header-info">
+                    <div class="chatbot-avatar">
+                        <i class="fas fa-robot"></i>
+                        <span class="chatbot-status-dot"></span>
+                    </div>
+                    <div>
+                        <h4>WealthBot</h4>
+                        <span class="chatbot-status-text">Online • AI Assistant</span>
+                    </div>
+                </div>
+                <div class="chatbot-panel-actions">
+                    <button class="chatbot-action-btn" id="chatbotMinimize" aria-label="Minimize chat">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button class="chatbot-action-btn" id="chatbotClose" aria-label="Close chat">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="chatbot-panel-body">
+                <iframe
+                    id="chatbotIframe"
+                    src="about:blank"
+                    data-src="https://www.chatbase.co/chatbot-iframe/Kaq5cOHHjB_-jZGRJbRqv"
+                    width="100%"
+                    height="100%"
+                    frameborder="0"
+                ></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#home" class="footer-logo">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Wealth<strong>Craft</strong></span>
+                    </a>
+                    <p>Empowering individuals and families to achieve financial independence through smart investing,
+                        disciplined planning, and expert advisory.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#svc-wealth">Wealth Management</a></li>
+                        <li><a href="#svc-budget">Budget Planning</a></li>
+                        <li><a href="#svc-tax">Tax Optimization</a></li>
+                        <li><a href="#svc-retire">Retirement Planning</a></li>
+                        <li><a href="#svc-emergency">Emergency Fund</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                        <li><a href="#disclaimer">Disclaimer</a></li>
+                        <li><a href="#refund">Refund Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 WealthCraft. All rights reserved. | Investments are subject to market risks. Please read
+                    all scheme related documents carefully.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
